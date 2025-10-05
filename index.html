@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Can Mathematics Save Us From Asteroid (Markup)</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<p>Time travel fascinates because it merges geometry, physics, and fate.
+Recent work by Germain Tobar and Fabio Costa shows that closed time-like
+curves (CTCs) can coexist with free choice. Yet the underlying
+mathematics is deep. To understand how paradox-free loops might
+emerge—and why nature resists our attempts to escape the arrow of
+time—we need to examine the geometry of general relativity, the
+constraints imposed by information theory, and the emergent behaviour of
+repeated time loops. We then propose a model for the global dynamics of
+a civilisation perpetually looping to avoid an asteroid.</p>
+<p>Throughout this discussion we tell it like it is. Mathematics is
+unforgiving; we cannot hide behind catchy analogies. Our approach is
+forward-thinking—imagining new structures that could generalise known
+theories—but rooted in traditional physics. We value the past precisely
+because equations uncovered decades ago still guide our thinking. We
+encourage creative speculation, yet we acknowledge fundamental
+constraints.</p>
+<h1 id="geometry-of-closed-time-like-curves">Geometry of Closed
+Time-Like Curves</h1>
+<p>A time-like curve on a Lorentzian manifold <span
+class="math inline">\((M,g)\)</span> is a smooth curve whose tangent
+vector <span class="math inline">\(u^\mu\)</span> satisfies <span
+class="math inline">\(g_{\mu\nu}u^\mu u^\nu&gt;0\)</span> everywhere
+along the curve (using the <span class="math inline">\(+,-,-,-\)</span>
+signature). A closed time-like curve (CTC) is a time-like curve that
+loops back to its starting point. In such a spacetime, an observer
+following the curve returns to their own past without ever moving faster
+than light.</p>
+<h2 id="gödels-rotating-universe">Gödel’s rotating universe</h2>
+<p>Kurt Gödel’s 1949 solution of Einstein’s field equations is the
+prototype of a spacetime with CTCs. In rectangular coordinates <span
+class="math inline">\((x^0,x^1,x^2,x^3)\)</span> the metric takes the
+form <span class="math display">\[\mathrm
+{d}s^2=a^2\!\left[(\mathrm{d}x^0)^2-(\mathrm{d}x^1)^2+e^{2x^1}(\mathrm{d}x^2)^2-(\mathrm{d}x^3)^2+2e^{x^1}\,\mathrm{d}x^0\,\mathrm{d}x^2\right],\]</span>
+where <span class="math inline">\(a&gt;0\)</span> is a constant. Under a
+change to cylindrical coordinates <span
+class="math inline">\((t,r,\varphi,y)\)</span>, one finds an equivalent
+form <span
+class="math display">\[\mathrm{d}s^2=4a^2\!\left[\mathrm{d}t^2-\mathrm{d}r^2-\mathrm{d}y^2+(\sinh^4
+r-\sinh^2 r)\,\mathrm{d}\varphi^2+2\sqrt{2}\,\sinh^2
+r\,\mathrm{d}\varphi\,\mathrm{d}t\right].\]</span> The cross-term <span
+class="math inline">\(\mathrm{d}\varphi\,\mathrm{d}t\)</span> tilts the
+light cones such that for <span class="math inline">\(r&gt;0\)</span>
+there exist closed loops at constant <span
+class="math inline">\(r\)</span> and <span
+class="math inline">\(y\)</span> that are time-like. Gödel’s universe is
+homogeneous and solves the field equations with dust and a negative
+cosmological constant. However, it contains closed time-like curves
+through every point, meaning global causality is violated.</p>
+<h2 id="tipler-cylinders-and-frame-dragging">Tipler cylinders and frame
+dragging</h2>
+<p>Another class of solutions arises from a rotating cylinder of matter.
+Frank Tipler showed that an infinitely long cylinder spinning
+sufficiently fast could tilt light cones so much that world-lines near
+the cylinder wrap around in time. In a spacetime diagram, the light
+cones tilt backwards; a geodesic that winds around the cylinder can
+trace a closed time-like curve. Tipler’s original solution required an
+infinite cylinder. Hawking later argued that a finite time machine would
+require negative energy densities, aligning with the chronology
+protection conjecture—nature forbids macroscopic regions with CTCs.</p>
+<h2 id="mathematical-self-consistency">Mathematical
+self-consistency</h2>
+<p>Closed time-like curves invite paradoxes. Novikov’s self-consistency
+principle states that events on a CTC must be globally consistent: the
+probability of events that cause paradoxes is zero. Tobar and Costa’s
+work formalises this in quantum information theory. They model a CTC as
+a sequence of <span class="math inline">\(N\)</span> regions <span
+class="math inline">\(R_1,R_2,\dots,R_N\)</span> through which a quantum
+system cycles. Each region performs a local unitary operation <span
+class="math inline">\(U_i\)</span> on the system. Let <span
+class="math inline">\(\rho\)</span> be the density matrix at <span
+class="math inline">\(R_1\)</span>. The system evolves through the loop
+as <span class="math display">\[\rho \mapsto U_N\circ\cdots\circ
+U_2\circ U_1(\rho)=:\mathcal{U}(\rho).\]</span> A fixed-point condition
+<span class="math inline">\(\mathcal{U}(\rho)=\rho\)</span> ensures the
+output state equals the input state. When at least two of the <span
+class="math inline">\(U_i\)</span> commute (maintain causal order),
+there exist fixed points for all choices of the remaining operations.
+This demonstrates that complex dynamics can occur on a CTC while
+preserving deterministic consistency.</p>
+<h1 id="information-theory-entropy-and-limits">Information Theory:
+Entropy and Limits</h1>
+<p>Time travel is not free from thermodynamics. In any physical process,
+information storage and erasure incur entropic costs.</p>
+<h2 id="landauers-principle">Landauer’s principle</h2>
+<p>Rolf Landauer showed that erasing one bit of information at
+temperature <span class="math inline">\(T\)</span> dissipates at least
+<span class="math display">\[E_{\mathrm{erase}}\ge k_B T\ln 2 \quad
+\text{(per bit)}.\]</span> If time travellers repeatedly loop back with
+knowledge of the future, they bring information into an earlier epoch.
+Either this information must be erased—expending energy per <a
+href="#eq:landauer" data-reference-type="eqref"
+data-reference="eq:landauer">[eq:landauer]</a>—or stored, increasing
+entropy.</p>
+<h2 id="bekenstein-bound">Bekenstein bound</h2>
+<p>For a region of radius <span class="math inline">\(R\)</span>
+containing energy <span class="math inline">\(E\)</span>, Jacob
+Bekenstein derived an upper limit on the entropy <span
+class="math inline">\(S\)</span> contained in that region: <span
+class="math display">\[S\le \frac{2\pi k_B R E}{\hbar c}.\]</span>
+Because entropy is proportional to the number of bits <span
+class="math inline">\(N\)</span> via <span class="math inline">\(S=N
+k_B\ln 2\)</span>, <a href="#eq:bekenstein" data-reference-type="eqref"
+data-reference="eq:bekenstein">[eq:bekenstein]</a> implies a bound on
+information capacity: <span class="math display">\[N\le \frac{2\pi R
+E}{\hbar c\,\ln 2}.\]</span> No finite region of spacetime can
+indefinitely accumulate information without increasing its energy or
+volume. If time travellers keep adding memory, they either saturate the
+bound or must dissipate heat to increase <span
+class="math inline">\(E\)</span>.</p>
+<h2 id="arrow-of-time-and-entropy-growth">Arrow of time and entropy
+growth</h2>
+<p>Arthur Eddington introduced the arrow of time: time flows in the
+direction of increasing entropy. At microscopic scales, the fundamental
+laws are nearly time-reversal invariant, but macroscopic systems
+overwhelmingly evolve toward higher entropy. Time travel that decreases
+entropy locally would have to be balanced by increases elsewhere, or
+else the second law of thermodynamics would be violated.</p>
+<h1 id="cosmic-strings-string-theory-and-ctc-stability">Cosmic Strings,
+String Theory and CTC Stability</h1>
+<h2 id="cosmic-strings-and-gotts-spacetime">Cosmic strings and Gott’s
+spacetime</h2>
+<p>Cosmic strings are hypothetical one-dimensional topological defects
+predicted by some grand-unified theories and brane-inflation models.
+Benjamin Shlaer and Henry Tye examined the possibility that two rapidly
+moving cosmic strings could create a “Gott time machine.” They argued
+that the formation of closed time-like curves in this scenario is
+unstable: a single photon or graviton is sufficient to bend the strings
+and eliminate the CTC. Since our universe is awash with cosmic microwave
+background photons, any attempt to engineer such a spacetime would fail.
+Their work supports Hawking’s chronology protection.</p>
+<h2 id="string-theorys-pre-big-bang-cosmology">String theory’s
+pre-Big-Bang cosmology</h2>
+<p>String theory goes further: it suggests the Big Bang may not have
+been the ultimate beginning. Gabriele Veneziano writes that string
+theory implies the Big Bang was “not the origin of the universe but
+simply the outcome of a preexisting state.” If the universe underwent
+cycles of contraction and expansion, the concept of time becomes global,
+and local CTCs may appear as ripples on a larger background. However,
+there is no evidence that such cycles allow macroscopic time travel.</p>
+<h1 id="a-mathematical-model-of-perpetual-time-jumping">A Mathematical
+Model of Perpetual Time-Jumping</h1>
+<p>Consider a civilisation facing an inevitable asteroid impact at
+global time <span class="math inline">\(t=0\)</span>. Assume they
+possess a mechanism to travel back in time by a fixed interval <span
+class="math inline">\(\Delta t&gt;0\)</span> via a CTC. Let the <span
+class="math inline">\(n\)</span>-th generation of travellers (those who
+have jumped <span class="math inline">\(n\)</span> times) arrive at time
+<span class="math inline">\(t=-n\Delta t\)</span>. We aim to model the
+information and energy flow through repeated loops.</p>
+<h2 id="discrete-recursion-for-population-and-information">Discrete
+recursion for population and information</h2>
+<p>Let <span class="math inline">\(P_n\)</span> be the number of
+travellers in the <span class="math inline">\(n\)</span>-th cohort
+(arriving at time <span class="math inline">\(-n\Delta t\)</span>), and
+<span class="math inline">\(I_n\)</span> the total additional
+information they carry relative to the native population at that epoch.
+Suppose each cohort is of size <span class="math inline">\(P\)</span>
+and each traveller carries <span class="math inline">\(i\)</span> bits
+of future knowledge. Then <span class="math display">\[P_n=P,\qquad
+I_n=iP_n+I_{n-1},\]</span> with <span
+class="math inline">\(I_0=0\)</span> at <span
+class="math inline">\(t=0\)</span> (no extra information before the
+first jump). Iterating, we obtain <span
+class="math display">\[I_n=iP\sum_{k=1}^{n}1=niP.\]</span> Thus, after
+<span class="math inline">\(n\)</span> loops, the total extra
+information scales linearly with <span class="math inline">\(n\)</span>.
+Storage constraint: by the Bekenstein bound <a href="#eq:capacity"
+data-reference-type="eqref"
+data-reference="eq:capacity">[eq:capacity]</a> applied to the Earth’s
+radius <span class="math inline">\(R_\oplus\)</span> and mass–energy
+<span class="math inline">\(E_\oplus\)</span>, the maximum number of
+bits Earth can hold is <span class="math display">\[N_{\max}=\frac{2\pi
+R_\oplus E_\oplus}{\hbar c\,\ln 2}.\]</span> Energy-dissipation
+constraint: by Landauer’s principle <a href="#eq:landauer"
+data-reference-type="eqref"
+data-reference="eq:landauer">[eq:landauer]</a>, erasing <span
+class="math inline">\(I_n\)</span> bits of information requires at least
+<span class="math display">\[E_n\ge k_B T\ln 2 \times I_n = k_B T\ln 2
+\times n i P.\]</span> At room temperature (<span
+class="math inline">\(T\approx300\,\mathrm{K}\)</span>) each bit costs
+about <span class="math inline">\(3\times10^{-21}\,\mathrm{J}\)</span>.
+So erasing <span class="math inline">\(10^{30}\)</span> bits—small by
+astrophysical standards—releases <span class="math inline">\(\sim
+3\times10^{9}\,\mathrm{J}\)</span>. For large <span
+class="math inline">\(n\)</span>, the dissipation becomes astronomical.
+Without an unbounded energy reservoir, the planet overheats.</p>
+<h2 id="continuous-formulation-and-entropy-flux">Continuous formulation
+and entropy flux</h2>
+<p>A more refined model treats the entropic flux as a function <span
+class="math inline">\(S(t)\)</span> defined on continuous time. Let
+<span class="math inline">\(s(t)\)</span> denote the rate of entropy
+injection per traveller at arrival time <span
+class="math inline">\(t\)</span> (entropy per unit time). If travellers
+arrive at intervals <span class="math inline">\(\Delta t\)</span> with
+constant population <span class="math inline">\(P\)</span>, the entropy
+injected into the epoch <span
+class="math inline">\((t,t+\mathrm{d}t)\)</span> is <span
+class="math display">\[\mathrm{d}S(t)=s(t)\,P\,\delta_{\Delta
+t}(t)\,\mathrm{d}t,\]</span> where <span
+class="math inline">\(\delta_{\Delta t}\)</span> is a Dirac comb with
+period <span class="math inline">\(\Delta t\)</span>. The total entropy
+in the interval <span class="math inline">\([-n\Delta t,0]\)</span> is
+then <span class="math display">\[S_n=P\sum_{k=1}^{n}s(-k\Delta
+t).\]</span> Assuming <span class="math inline">\(s\)</span> is constant
+yields the linear growth <a href="#eq:info-growth"
+data-reference-type="eqref"
+data-reference="eq:info-growth">[eq:info-growth]</a>. If <span
+class="math inline">\(s\)</span> decreases over loops due to memory loss
+or cultural assimilation, the series may converge. This suggests:
+perpetual time-jumping only remains feasible if the information carried
+decays sufficiently quickly.</p>
+<h2 id="space-time-back-reaction">Space-time back reaction</h2>
+<p>Einstein’s field equations relate geometry to energy–momentum: <span
+class="math display">\[G_{\mu\nu}+\Lambda g_{\mu\nu}=\kappa
+T_{\mu\nu},\qquad \kappa=\frac{8\pi G}{c^4}.\]</span> Each additional
+cohort contributes to the stress–energy tensor. If <span
+class="math inline">\(\rho\)</span> is the average energy density of
+travellers, then after <span class="math inline">\(n\)</span> loops the
+total energy density at time <span class="math inline">\(t=-n\Delta
+t\)</span> is <span class="math inline">\(\rho_n=n\rho\)</span>,
+assuming travellers do not die or disperse. Substituting into <a
+href="#eq:einstein" data-reference-type="eqref"
+data-reference="eq:einstein">[eq:einstein]</a>, the Ricci curvature
+<span class="math inline">\(R_{\mu\nu}\)</span> and hence the light-cone
+structure depend on <span class="math inline">\(n\)</span>. For large
+<span class="math inline">\(n\)</span>, back reaction could tilt light
+cones such that the CTC ceases to exist or collapses into a singularity,
+enforcing chronology protection. One can model this by considering the
+effective metric <span
+class="math inline">\(g_{\mu\nu}(n)=g_{\mu\nu}^{(0)}+\delta
+g_{\mu\nu}(n)\)</span>, where <span
+class="math inline">\(g_{\mu\nu}^{(0)}\)</span> is the original CTC
+metric and <span class="math inline">\(\delta g_{\mu\nu}(n)\)</span> is
+the perturbation due to the accumulated stress–energy. A simplistic
+linearisation yields <span class="math display">\[\delta
+g_{\mu\nu}(n)\approx \kappa \int_0^{n}
+T_{\mu\nu}^{(\mathrm{trav})}(k)\,\mathrm{d}k.\]</span> If <span
+class="math inline">\(T_{\mu\nu}^{(\mathrm{trav})}\)</span> has non-zero
+off-diagonal components (e.g., due to rotation or motion), the
+perturbation can eliminate the cross-term required for the CTC.</p>
+<h2 id="stability-condition-for-perpetual-loops">Stability condition for
+perpetual loops</h2>
+<p>Combining the information and geometric constraints, a stability
+condition for repeated time loops emerges. Let <span
+class="math inline">\(n\)</span> be the number of loops, <span
+class="math inline">\(i\)</span> bits carried per traveller, and <span
+class="math inline">\(P\)</span> travellers per loop. Define <span
+class="math display">\[\eta=\frac{iP}{N_{\max}},\qquad \xi=\frac{k_B
+T\ln 2\, iP}{E_{\mathrm{avail}}}.\]</span> Here <span
+class="math inline">\(E_{\mathrm{avail}}\)</span> is the energy
+available to absorb erasure heat and <span
+class="math inline">\(N_{\max}\)</span> the Bekenstein information
+capacity <a href="#eq:nmax" data-reference-type="eqref"
+data-reference="eq:nmax">[eq:nmax]</a>. The system remains below the
+storage and energy thresholds if <span class="math display">\[\eta
+n&lt;1,\qquad \xi n&lt;1.\]</span> Thus the maximum number of loops is
+<span
+class="math display">\[n_{\mathrm{max}}=\min\!\left(\eta^{-1},\,\xi^{-1}\right).\]</span>
+Beyond <span class="math inline">\(n_{\mathrm{max}}\)</span>, either
+information saturates the Bekenstein bound or the energy cost of erasure
+exceeds <span class="math inline">\(E_{\mathrm{avail}}\)</span>. In both
+cases, the time machine becomes physically untenable. Should travellers
+attempt to exceed this, the back reaction from <a
+href="#eq:metric-perturb" data-reference-type="eqref"
+data-reference="eq:metric-perturb">[eq:metric-perturb]</a> would likely
+destroy the CTC, aligning again with chronology protection.</p>
+<h2 id="continuous-time-flow-and-recurrence">Continuous time flow and
+recurrence</h2>
+<p>We can also treat <span class="math inline">\(t\)</span> as
+continuous and consider travellers who attempt to stay within a finite
+time window <span class="math inline">\([t_0,t_0+T]\)</span>,
+continuously looping inside. The number density of travellers at time
+<span class="math inline">\(t\)</span> is <span
+class="math display">\[\rho(t)=\sum_{n=-\infty}^{\infty}
+P\,f\!\left(t-n\Delta t\right),\]</span> where <span
+class="math inline">\(f\)</span> is a normalised arrival profile (e.g.,
+a Gaussian). The stress–energy tensor is then a convolution of <span
+class="math inline">\(\rho(t)\)</span> with the energy per traveller.
+The periodicity in <span class="math inline">\(\rho(t)\)</span> implies
+that the spacetime metric inherits an approximate periodicity. If <span
+class="math inline">\(\Delta t\)</span> is small, the average energy
+density may grow unbounded, again leading to a breakdown of the CTC. To
+avoid this, the arrival distribution must have a decaying amplitude so
+that <span class="math inline">\(\rho(t)\)</span> remains finite.</p>
+<h1 id="discussion">Discussion</h1>
+<h2 id="can-mathematics-save-us-from-the-asteroid">Can mathematics save
+us from the asteroid?</h2>
+<p>The model suggests that mass migration into the past faces stringent
+limits. Even if a closed time-like curve exists, the information and
+energy budgets bound the number of times we can loop before saturating
+physical resources. Each loop injects extra information and
+stress–energy into the earlier epoch. Unless travellers willingly forget
+most of what they know (reducing <span class="math inline">\(i\)</span>)
+and disperse to dilute their energy, the loops quickly hit the
+thresholds <a href="#eq:thresholds" data-reference-type="eqref"
+data-reference="eq:thresholds">[eq:thresholds]</a>. By the time the
+<span class="math inline">\(n\)</span>-th cohort arrives, the Earth of
+<span class="math inline">\(-n\Delta t\)</span> may be
+unrecognisable—overheated, information-saturated, and gravitationally
+distorted.</p>
+<h2 id="why-time-travel-is-self-limiting">Why time travel is
+self-limiting</h2>
+<p>General relativity provides the geometric possibility of closed
+time-like curves, but the chronology protection conjecture suggests that
+quantum and thermodynamic effects conspire to prevent large-scale causal
+violations. The energy-condition violations needed for Tipler cylinders,
+the instability of cosmic-string time machines, and the finite
+information capacity of physical systems all point to natural limits.
+The stability condition <a href="#eq:thresholds"
+data-reference-type="eqref"
+data-reference="eq:thresholds">[eq:thresholds]</a>–<a
+href="#eq:nmaxloops" data-reference-type="eqref"
+data-reference="eq:nmaxloops">[eq:nmaxloops]</a> encapsulates how these
+constraints manifest in an engineered CTC: repeated use of a time
+machine drains the same region’s energy and erodes its causal
+structure.</p>
+<h2 id="traditional-principles-in-a-forward-thinking-model">Traditional
+principles in a forward-thinking model</h2>
+<p>This model is speculative and not derived from a full theory of
+quantum gravity. Nevertheless, it respects traditional principles:
+General relativity—Einstein’s equations <a href="#eq:einstein"
+data-reference-type="eqref"
+data-reference="eq:einstein">[eq:einstein]</a> and known exact solutions
+<a href="#eq:godel-rect" data-reference-type="eqref"
+data-reference="eq:godel-rect">[eq:godel-rect]</a>–<a
+href="#eq:godel-cyl" data-reference-type="eqref"
+data-reference="eq:godel-cyl">[eq:godel-cyl]</a>—grounds the reasoning.
+Thermodynamics—Landauer’s principle <a href="#eq:landauer"
+data-reference-type="eqref"
+data-reference="eq:landauer">[eq:landauer]</a> and the Bekenstein bound
+<a href="#eq:bekenstein" data-reference-type="eqref"
+data-reference="eq:bekenstein">[eq:bekenstein]</a>—imposes unavoidable
+limits on information and energy. Causality—Novikov’s
+self-consistency—ensures paradoxes cannot occur.</p>
+<h1 id="conclusion">Conclusion</h1>
+<p>Mathematics offers a clear lens through which to examine time travel.
+Exact solutions like Gödel’s rotating universe and Tipler’s cylinder
+show that general relativity allows closed time-like curves. Quantum
+self-consistency ensures that such curves can, in principle, be
+paradox-free. Yet information theory and thermodynamics impose powerful
+constraints: erasing information dissipates heat, and finite regions
+have bounded entropy. Combining these with Einstein’s equations, we
+obtain a stability condition for repeated loops. This condition reveals
+that perpetual time travel is self-limiting: after a finite number of
+loops, a system’s energy or information capacity is exhausted, and the
+CTC collapses.</p>
+<h1 class="unnumbered" id="sources-further-reading">Sources / Further
+Reading</h1>
+<ul>
+<li><p><a
+href="https://www.popularmechanics.com/science/math/a65383286/student-says-paradox-free-time-travel-is-possible-study/"><em>Time
+Travel Is Possible: Math Proves Paradox-Free Time
+Travel</em></a></p></li>
+<li><p><a
+href="https://www.math.toronto.edu/colliand/426/Papers/A_Monin.pdf">A_Monin.pdf</a></p></li>
+<li><p><a href="https://en.wikipedia.org/wiki/Tipler_cylinder">Tipler
+cylinder — Wikipedia</a></p></li>
+<li><p><a
+href="https://en.wikipedia.org/wiki/Novikov_self-consistency_principle">Novikov
+self-consistency principle — Wikipedia</a></p></li>
+<li><p><a
+href="https://en.wikipedia.org/wiki/Landauer%27s_principle">Landauer’s
+principle — Wikipedia</a></p></li>
+<li><p><a
+href="https://en.wikipedia.org/wiki/Bekenstein_bound">Bekenstein bound —
+Wikipedia</a></p></li>
+<li><p><a href="https://en.wikipedia.org/wiki/Arrow_of_time">Arrow of
+time — Wikipedia</a></p></li>
+<li><p><a
+href="https://arxiv.org/pdf/hep-th/0502242">arXiv:hep-th/0502242</a></p></li>
+<li><p><a
+href="https://www.scientificamerican.com/article/string-theory-predicts-a-time-before-the-big-bang/">String
+Theory Predicts a Time Before the Big Bang — Scientific
+American</a></p></li>
+</ul>
+</body>
+</html>
